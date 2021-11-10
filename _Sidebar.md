@@ -1,5 +1,8 @@
 # Outline
 
-- [[Home]]
-- [[Editing your Vocab object]]
-- [[All about matrices]]
+## [[Home]]
+## `nephosem` objects
+### [[Editing your Vocab object]]
+### [[All about matrices]]
+## Others
+### [[Various tips]]
