@@ -11,7 +11,7 @@ mtx = TypeTokenMatrix.load(filename) # opens a matrix
 mtx.save(filename) # saves the matrix
 ```
 
-This will create an `.npy` and a `.meta` files and compress them together in a `.pac` file (like `.zip`, basically). You can also store them as comma-separated values with `mtx.to_csv(filename)` -this is useful in some cases where opening the `.pac` file does not work.
+This will create an `.npy` and a `.meta` files and compress them together in a `.pac` file (like `.zip`, basically). You can also store them as comma-separated values with `mtx.to_csv(filename)`. Why would you do that? If you want to open a _type_-level matrix in R, it doesn't work unless it's stored as `.csv` (no idea why).
 
 # Matrix components
 
@@ -46,9 +46,9 @@ subset_cols.drop(axis = 0, n_nonzero = 1) # drops rows that only have one non-ze
 
 # Other options
 
-The `semasioFlow` module includes a `booleanize()` function that takes a `TypeTokenMatrix` and replaces all non-zero values with ones to obtain a matrix with only 1s and 0s. The `include_negative` argument (default to `True`) decides whether values *below* zero are also turned to 1s. For example, if you have a token-context position matrix, where a negative value indicates a position to the left of the target, you want to turn it into a 1. If, instead, you have a PMI matrix and you want to turn negative values into 0s and positive values into 1s, you will set `include_negative = False`.
+The `semasioFlow` module includes a `booleanize()` function that takes a `TypeTokenMatrix` and replaces all non-zero values with 1s to obtain a matrix with only 1s and 0s. The `include_negative` argument (default to `True`) decides whether values *below* 0 are also turned to 1s. For example, if you have a token-context position matrix, where a negative value indicates a position to the left of the target, you want to turn it into a 1. If, instead, you have a PMI matrix and you want to turn negative values into 0s and positive values into 1s, you will set `include_negative = False`.
 
 ```python
-boolean1 = booleanize(mtx) # zeros remain 0s and everything else is a 1
-boolean2 = booleanize(mtx, include_negative = False) # zeros and negative values are 0s, everything else is 1
+boolean1 = semasioFlow.booleanize(mtx) # 0s remain 0s and everything else becomes 1
+boolean2 = semasioFlow.booleanize(mtx, include_negative = False) # 0s and negative values are 0s, everything becomes 1
 ```
