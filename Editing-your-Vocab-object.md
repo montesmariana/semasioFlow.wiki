@@ -11,7 +11,7 @@ myvocab = Vocab.load('/path/to/vocab')
 The `semasioFlow` module offers a wrapper that checks if your filename exists, loads it if it does, and otherwise creates a new vocabulary based on the information in the `settings` argument and saves it to that file (with `myvocab.save('/path/to/vocab')`.
 
 ```python
-myvocab = loadVocab(`/path/to/vocab`, settings)
+myvocab = loadVocab('/path/to/vocab', settings)
 ```
 
 # Filtering
@@ -35,18 +35,8 @@ If you have a list of items, as you could receive from `myvocab.get_item_list()`
 list_of_items = ['item1', 'item2', 'item3']
 myvocab.subvocab(list_of_items)
 ```
+
 If you feel comfortable manipulating Pandas dataframe, you can transform the vocabulary list into a dataframe with `myvocab.dataframe` and then feed the output back to `Vocab()` to turn it into a `Vocab` object again.
-
-## A note on regular expressions
-
-I suggest trying out the regular expressions before using it in blanket selections. For that purpose you can import the `re` library and use `re.match(pattern, string).group(0)`. If you obtain an output AND it matches what you expected, then you can use the pattern for your regex searches. For example, if I want a pattern that extracts the first three small-caps letters in a string, and all of them if the string is shorter, I could try this:
-
-```python
-test_pattern = '[a-z]{,3}'
-re.match(test_pattern, 'longstring').group(0) # returns 'lon'
-re.match(test_pattern, 'so').group(0) # returns 'so'
-re.match(test_pattern, 'aM').group(0) # returns 'a' because it stops with the first upper case
-```
 
 ## Dictionaries and lists
 
