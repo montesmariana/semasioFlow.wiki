@@ -5,4 +5,4 @@
 ### [[Editing your Vocab object]]
 ### [[All about matrices]]
 ## Others
-### [[Various tips]]
+### [[Python tips]]
