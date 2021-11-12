@@ -8,13 +8,13 @@ You can load an existing Vocab with
 from nephosem import Vocab
 myvocab = Vocab.load('/path/to/vocab')
 ```
-The `semasioFlow` module offers a wrapper that checks if your filename exists, loads it if it does, and otherwise creates a new vocabulary based on the information in the `settings` argument and saves it to that file (with `myvocab.save('/path/to/vocab')`.
+The `semasioFlow` module offers a wrapper that checks if your filename exists, loads it if it does, and otherwise creates a new vocabulary based on the information in the `settings` argument and saves it to that file (with `myvocab.save('/path/to/vocab')`).
 
 ```python
 myvocab = loadVocab('/path/to/vocab', settings)
 ```
 
-You can inspect your vocab with `myvocab.describe()`, but also `len(myvocab)` will return the number of types, while `sum(myvocab)` will show the number of tokens.
+You can inspect your vocab with `myvocab.describe()`, but also `len(myvocab)` will return the number of types, while `myvocab.sum()` will show the number of tokens.
 
 # Filtering
 
