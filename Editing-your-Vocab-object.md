@@ -14,6 +14,8 @@ The `semasioFlow` module offers a wrapper that checks if your filename exists, l
 myvocab = loadVocab('/path/to/vocab', settings)
 ```
 
+You can inspect your vocab with `myvocab.describe()`, but also `len(myvocab)` will return the number of types, while `sum(myvocab)` will show the number of tokens.
+
 # Filtering
 
 You can filter a vocabulary with a frequency threshold (e.g. 300) like so:
