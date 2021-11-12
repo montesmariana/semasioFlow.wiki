@@ -24,6 +24,17 @@ columns = mtx.col_items # returns a list
 mtx2 = TypeTokenMatrix(matrix = mymatrix, row_items = rows, col_items = columns) # creates a matrix again
 ```
 
+In addition, the `sum()` method gives you marginal frequencies: of the rows for `mymatrix.sum(axis=1)`, of the columns for `mymatrix.sum(axis=2)` and the full sum otherwise. You can use them, transformed to `Vocab` objects, as marginal frequencies for `compute_association`:
+
+```python
+from nephosem import compute_association, Vocab
+# fullMTX is a co-occurrence matrix across your full corpus
+# subMTX is a subset for which you want to compute PPMI values
+nfreq = Vocab(fullMTX.sum(axis=1))
+cfreq = Vocab(fullMTX.sum(axis=0))
+pmiMTX = compute_association(freqMTX = subMTX, nfreq=nfreq, cfreq=cfreq, meas='ppmi')
+```
+
 # Subsetting a matrix
 
 You can subset a matrix with the `submatrix()` method, specifying a list of rows and/or a list of columns. Non-existing items will simply be ignored.
