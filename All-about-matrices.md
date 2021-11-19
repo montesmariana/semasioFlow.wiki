@@ -1,8 +1,3 @@
-One of the most common classes you will deal with when using the `nephosem` module (and by extension `semasioFlow`) is `TypeTokenMatrix`, which covers both type-level and token-level matrices, either for raw co-occurrences, association matrices or even square distance/similarity matrices. Here you can learn a bit about what you can do with them.
-
-# Matrices and files
-
-Like `Vocab` objects, `TypeTokenMatrix` objects have `load()` and `save()` methods:
 
 ```python
 from nephosem import TypeTokenMatrix
@@ -24,7 +19,7 @@ columns = mtx.col_items # returns a list
 mtx2 = TypeTokenMatrix(matrix = mymatrix, row_items = rows, col_items = columns) # creates a matrix again
 ```
 
-In addition, the `sum()` method gives you marginal frequencies: of the rows for `mymatrix.sum(axis=1)`, of the columns for `mymatrix.sum(axis=2)` and the full sum otherwise. You can use them, transformed to `Vocab` objects, as marginal frequencies for `compute_association`:
+In addition, the `sum()` method gives you marginal frequencies: of the rows for `mtx.sum(axis=1)`, of the columns for `mtx.sum(axis=2)` and the full sum otherwise. You can use them, transformed to `Vocab` objects, as marginal frequencies for `compute_association`:
 
 ```python
 from nephosem import compute_association, Vocab
